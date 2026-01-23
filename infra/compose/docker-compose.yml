@@ -1,0 +1,50 @@
+name: cellar
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: cellar-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cellar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cellar_password}
+      POSTGRES_DB: ${POSTGRES_DB:-cellar}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    env_file:
+      - ../../.env
+    build:
+      context: ../..
+      dockerfile: infra/docker/api.Dockerfile
+    container_name: cellar-api
+    environment:
+      NODE_ENV: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3001:3001"
+
+  worker:
+    env_file:
+      - ../../.env
+    build:
+      context: ../..
+      dockerfile: infra/docker/worker.Dockerfile
+    container_name: cellar-worker
+    environment:
+      NODE_ENV: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
