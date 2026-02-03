@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "migrate:up": "pnpm --filter @cellar/db run migrate:up",
+    "migrate:down": "pnpm --filter @cellar/db run migrate:down",
+    "db:sanity-check": "pnpm --filter @cellar/db exec node scripts/sanity-check-dedup.js"
   },
   "private": true,
   "keywords": [],

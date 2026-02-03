@@ -1,0 +1,17 @@
+{
+  "name": "@cellar/db",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "migrate:up": "node migrate-runner.js up",
+    "migrate:down": "node migrate-runner.js down",
+    "migrate:create": "node-pg-migrate create"
+  },
+  "dependencies": {
+    "node-pg-migrate": "^6.2.2",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
